@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>로또 번호 + 보너스 생성기</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: rgba(0,0,0,0.35);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    width: 420px;
+}
+
+.row {
+    margin: 14px 0;
+}
+
+.ball {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    margin: 4px;
+    border-radius: 50%;
+    background: white;
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+.bonus {
+    background: #facc15;
+    color: black;
+    font-weight: bold;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #22c55e;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #16a34a;
+    transform: scale(1.05);
+}
+
+.note {
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0.85;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎯 로또 번호 + 보너스</h2>
+    <div id="result"></div>
+
+    <button onclick="generateSets()">번호 생성</button>
+    <div class="note">6개 번호 + 보너스 번호 ⭐ × 5줄</div>
+</div>
+
+<script>
+function generateOneSet() {
+    let nums = [];
+
+    while(nums.length < 6) {
+        let n = Math.floor(Math.random() * 45) + 1;
+        if(!nums.includes(n)) nums.push(n);
+    }
+
+    nums.sort((a,b)=>a-b);
+
+    let bonus;
+    do {
+        bonus = Math.floor(Math.random() * 45) + 1;
+    } while(nums.includes(bonus));
+
+    return { nums, bonus };
+}
+
+function generateSets() {
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "";
+
+    for(let i=0; i<5; i++) {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const set = generateOneSet();
+
+        set.nums.forEach(num => {
+            const ball = document.createElement("span");
+            ball.className = "ball";
+            ball.textContent = num;
+            row.appendChild(ball);
+        });
+
+        const star = document.createElement("span");
+        star.textContent = " ⭐ ";
+        row.appendChild(star);
+
+        const bonusBall = document.createElement("span");
+        bonusBall.className = "ball bonus";
+        bonusBall.textContent = set.bonus;
+        row.appendChild(bonusBall);
+
+        resultDiv.appendChild(row);
+    }
+}
+</script>
+
+</body>
+</html>
